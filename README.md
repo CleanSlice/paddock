@@ -379,6 +379,23 @@ TypeScript's exhaustive `never` check in the factory's `default` branch will fla
 To register the new judge from CLI / MCP based on env vars, mirror the
 `buildJudgeConfigs` pattern in `src/cli.ts` and `src/mcp/server.ts`.
 
+### Releasing
+
+Pushing a tag `v<version>` runs `.github/workflows/publish.yml`, which syncs
+`package.json` to the tag and publishes `@cleanslice/paddock` through
+**npm Trusted Publishing** (OIDC). GitHub Actions proves to npm which repo and
+workflow is running, so there is no `NPM_TOKEN`, no 2FA prompt and nothing
+that expires.
+
+```bash
+git tag v0.3.1 && git push origin v0.3.1
+```
+
+One-time setup, done once by an owner of the package on npmjs.com: package →
+**Settings → Trusted Publisher → GitHub Actions**, organization `CleanSlice`,
+repository `paddock`, workflow filename `publish.yml`, environment empty,
+"Allow npm publish" checked. The workflow file name is part of that binding.
+
 ### Runtime Integration
 
 Paddock requires a small change in the target agent's channel system — adding a `mock` channel type:

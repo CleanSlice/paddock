@@ -1,5 +1,12 @@
 name: Publish to npm
 
+# Publishes @cleanslice/paddock to npm through npm Trusted Publishing (OIDC):
+# no NPM_TOKEN, no 2FA, nothing to rotate. The trusted publisher on npmjs.com
+# is bound to this repo and this file name — renaming the file breaks it.
+# Setup: npmjs.com → @cleanslice/paddock → Settings → Trusted Publisher →
+# GitHub Actions, organization CleanSlice, repository paddock,
+# workflow publish.yml, environment empty, "Allow npm publish" checked.
+
 on:
   push:
     tags:
@@ -10,6 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
 
     steps:
       - uses: actions/checkout@v4
@@ -23,6 +31,10 @@ jobs:
         with:
           node-version: '22'
           registry-url: 'https://registry.npmjs.org'
+
+      # Trusted Publishing needs npm >= 11.5.1; Node 22 ships npm 10.
+      - name: Upgrade npm
+        run: npm install -g npm@^11.5.1
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
@@ -38,6 +50,4 @@ jobs:
         run: bun run build
 
       - name: Publish to npm
-        run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public --provenance
