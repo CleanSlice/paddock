@@ -2,6 +2,12 @@
   "name": "@cleanslice/paddock",
   "version": "0.3.0",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CleanSlice/paddock.git"
+  },
+  "homepage": "https://github.com/CleanSlice/paddock#readme",
+  "bugs": "https://github.com/CleanSlice/paddock/issues",
   "type": "module",
   "bin": {
     "paddock": "./dist/cli.js",
